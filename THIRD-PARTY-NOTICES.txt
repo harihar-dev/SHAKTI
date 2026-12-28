@@ -1,0 +1,76 @@
+THIRD-PARTY NOTICES
+===================
+
+SHAKTI optionally installs faster-whisper at runtime using pip from PyPI.
+Project: https://github.com/SYSTRAN/faster-whisper
+Copyright (c) 2023 SYSTRAN
+License: MIT License
+
+MIT License
+
+Copyright (c) 2023 SYSTRAN
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Additional libraries are installed as dependencies by pip and retain their
+own licenses. See their installed package metadata for details.
+
+SHAKTI optionally installs sherpa-onnx at runtime using pip from PyPI for local CPU voice-phrase detection.
+Project: https://github.com/k2-fsa/sherpa-onnx
+License: Apache License 2.0 (sherpa-onnx framework code)
+The sherpa-onnx project documentation explicitly says to check the license of the selected model separately. The selected English GigaSpeech KWS release's archive README is reported to contain an Apache License 2.0 model license notice; the installer retains the upstream README in the extracted model directory for review. See the project's model-license guidance and discussion:
+- https://k2-fsa.github.io/sherpa/onnx/kws/apk.html
+- https://github.com/k2-fsa/sherpa-onnx/issues/3802
+
+SHAKTI optionally installs python-sounddevice at runtime for microphone capture.
+Project: https://python-sounddevice.readthedocs.io/
+The package retains its upstream license and notices; see the installed package metadata.
+
+The sherpa-onnx voice-trigger model is downloaded from the official upstream release at first-time setup and is not bundled in this SHAKTI ZIP. The sherpa-onnx library source is Apache-2.0, but that licence must not be assumed to cover separately trained keyword-spotting weights. Upstream GitHub issue #3760 requests clarification of the pretrained KWS weight licence; the project therefore flags the model-weight licence as unresolved and recommends no commercial use or redistribution until the upstream maintainer confirms applicable terms. Review: https://github.com/k2-fsa/sherpa-onnx/issues/3760. The downloaded model remains local to the user's own installation and is not included in this archive.
+
+SHAKTI optionally installs Piper TTS at runtime using pip from PyPI.
+Project: https://github.com/OHF-Voice/piper1-gpl
+Package: https://pypi.org/project/piper-tts/
+Project licence: GPL-3.0. Piper is installed by the user and is not bundled
+in this SHAKTI ZIP. Voice-model licences are separate from Piper code.
+
+Selected optional voice: Amy, en_US-amy-medium. The model is downloaded from
+the rhasspy/piper-voices Hugging Face repository. The repository page indicates
+MIT licensing, while the voice MODEL_CARD points to the MycroftAI Mimic 3
+voice dataset and says to see that source for its licence. Review the downloaded
+MODEL_CARD and dataset terms separately before commercial use or redistribution.
+The model is not bundled in this ZIP. See PIPER-VOICE-NOTICE.txt and
+MODEL-INTEGRITY-NOTICE.txt for the pinned checksum and model details:
+- https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/amy/medium
+- https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/amy/medium/MODEL_CARD
+
+Skydive architectural reference
+-------------------------------
+SHAKTI 4.4.5 is inspired by high-level ideas in the Skydive project (real-time topology graphs, change history and queryable relationships). No Skydive source code or binary is bundled. Skydive is maintained at https://github.com/skydive-project/skydive and is licensed under Apache License 2.0.
+
+Optional Ollama models
+----------------------
+SHAKTI does not bundle model weights. It can recommend Qwen2.5 model tags, Moondream or MiniCPM-V, and nomic-embed-text via Ollama. Downloaded weights remain subject to the exact upstream model-card licence and terms. In particular, the Qwen2.5 3B tag is published under the Qwen Research License; do not assume it has the same licence as the Qwen2.5 1.5B and 7B tags. Review the model page before download, use in commercial settings or redistribution:
+- https://ollama.com/library/qwen2.5
+- https://ollama.com/library/moondream
+- https://ollama.com/library/minicpm-v
+- https://ollama.com/library/nomic-embed-text
+
+Ollama is required for local model operation and is installed separately by the user:
+- https://ollama.com/
