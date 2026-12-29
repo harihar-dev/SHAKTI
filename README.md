@@ -1,45 +1,23 @@
-# SHAKTI 4.4.5 — Universal Local AI Assistant
+# SHAKTI 4.5.0 — preparation branch
 
-SHAKTI is a local-first desktop assistant with a Maa Parvati-inspired lotus interface, Ollama chat, optional offline voice, offline document retrieval, and a passive local System Observatory. Windows, macOS and Linux launchers are included. It is designed around explicit permissions rather than unrestricted computer control.
+SHAKTI is a local-first desktop assistant with a Maa Parvati-inspired interface and an Ollama-based local AI backend.
 
-> **Security truth:** no application is unhackable or impossible to reverse-engineer. SHAKTI uses loopback binding, per-run session authentication, origin checks, static-file allowlists, input limits, a narrow tool allowlist and confirmation gates. Read [SECURITY.md](SECURITY.md), [SECURITY-POLICY.md](SECURITY-POLICY.md) and [PRIVACY.md](PRIVACY.md) before use.
+**This branch is a 4.5.0 work in progress, not a final release.** It records the current roadmap, changelog, build-verification status and signing instructions. The default main branch has not been replaced.
 
-## Quick start
+The local 4.5.0 build includes:
+- Ollama NDJSON streaming and a browser thinking state.
+- Strict server-side tool schemas and fail-closed validation.
+- Heuristic output-risk screening that suppresses automatic speech when flagged.
+- Push-to-talk interruption when the voice feature is explicitly enabled.
+- Bounded DOCX extraction and optional bounded PDF text extraction.
+- Deterministic release packaging, SHA-256 checksum generation and an optional maintainer-operated minisign script.
 
-1. Install Node.js 20+ and [Ollama](https://ollama.com/download).
-2. Extract the release ZIP.
-3. Windows: run `QUICK-SETUP.bat`, review the model plan and type `CONFIRM EXECUTION` to approve downloads.
-4. Run `START-SHAKTI.bat`, then enter `START SHAKTI` when prompted.
-5. Open http://127.0.0.1:3000.
+See ROADMAP-4.5.0.md, IMPLEMENTATION-STATUS-4.5.0.md, CHANGELOG-4.5.0.md, VERIFICATION-4.5.0.md, RELEASE-SIGNING.md and GITHUB-RELEASE-CHECKLIST.md.
 
-macOS/Linux launchers are also included. See `FIRST-START-GUIDE.txt` for platform-specific steps.
+## Important repository limitation
+The application source tree has not yet been committed to this repository. The 4.5.0 source archive was built locally from the verified 4.4.5 source package, but this GitHub branch currently contains documentation only. Do not treat this branch as a complete source-code upgrade or installable GitHub release.
 
-## Features
+The available GitHub connection in this workflow can create text files but does not provide a binary GitHub Release asset upload operation. The release archive must be attached through GitHub's Releases page by the repository maintainer.
 
-- Cosmic purple/gold interface, Maa Parvati artwork and lotus intro.
-- Local Ollama chat with study, coding, research and productivity modes.
-- Conservative hardware-aware model recommendations; optional on-demand vision.
-- Passive System Observatory with local host/process/model/network-adapter topology, resource history and read-only relationship queries. No packet capture or full network IDS.
-- Offline Notes RAG for user-imported TXT, MD, CSV and JSON files, using local embeddings when available.
-- Optional Faster-Whisper transcription and Piper neural speech; browser speech fallback.
-- Optional wake phrase listener, off by default, with microphone indicator and kill switch.
-- Approved app/site shortcuts, draft-first communications, user-selected screen sharing, notes, reminders, Pomodoro, study tools and games.
-
-## Security and privacy
-
-- Tier 1 read-only actions; Tier 2 confirmed ordinary actions; Tier 3 actions require a preview and exact `CONFIRM EXECUTION`.
-- No arbitrary shell execution, silent message sending, inbox scraping or automatic uploads.
-- File access is restricted to approved user folders; sensitive paths are blocked.
-- Imported content and webpages are untrusted data. Prompt-injection detection is heuristic, not perfect.
-- Local service binds to `127.0.0.1`, uses a random per-run session token, validates origin/host, rate-limits requests and limits payload size.
-- Safe lockout pauses state-changing routes and stops voice workers without deleting user files.
-
-## Development
-
-Requires Node.js 20+. Run `npm run check` and `npm test`. Optional Python voice checks are listed in the project documentation. Cross-platform scripts are included, but physical macOS/Linux GUI and voice testing has not been performed in the build environment.
-
-## Release contents
-
-The complete 4.4.5 source package and platform launchers are distributed in the release ZIP. Do not commit downloaded model weights, virtual environments, node_modules, logs, session tokens, private documents or credentials. See `GITHUB-RELEASE-CHECKLIST.md` and `THIRD-PARTY-NOTICES.txt`.
-
-SHAKTI is local-first and privacy-minded, not a claim of perfect security or unlimited intelligence.
+## Safety and verification
+Automated tests do not prove software is safe on every system. Real Windows/macOS/Linux testing and an independent security review remain outstanding. Prompt-injection filtering is heuristic, not a security boundary. Keep the desktop server loopback-only and never include private keys, credentials or local user data in a release.
